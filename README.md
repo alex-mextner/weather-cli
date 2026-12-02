@@ -165,6 +165,11 @@ ruff check && ruff format --check
 rig lint check            # maintainers only (local tool, not in CI): cognitive ≤ 15, cyclomatic ≤ 20, file size
 ```
 
+CI runs `scripts/check_private_topology.py` (plus gitleaks) on every pull request to keep private addresses, host names, MAC addresses and e-mails out of tracked files; use placeholders such as `<server-lan-ip>` or `<tailnet-host>` instead. To also catch your own machine names locally, list one regular expression per line in `~/.config/private-topology/denylist.txt` (never committed) and run the script before pushing.
+tree: use placeholders such as `<ha-host>` or documentation addresses (`192.0.2.x`) in code, tests and docs. Real
+machine names go in an untracked denylist, `~/.config/private-topology/denylist.txt` (one regular expression per line,
+or the file named by `PRIVATE_TOPOLOGY_DENYLIST`), which the script also checks locally.
+
 Tests are table-driven per decision (norm vs off-norm, the 5°/6° feels-like boundary, wind
 thresholds, 20:59 vs 21:00, the two DST days) plus a property test: 1500 random worlds × 5 modes never
 produce a decimal, a speed unit, a percentage or a minus sign. See [AGENTS.md](AGENTS.md) for the layout.

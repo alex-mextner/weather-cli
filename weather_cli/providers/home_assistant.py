@@ -46,7 +46,7 @@ _STATE_SHARE = 0.95
 
 @dataclass(frozen=True, slots=True)
 class HaConnection:
-    # Base URL without trailing slash, e.g. http://homeassistant.local:8123
+    # Base URL without trailing slash, e.g. http://<ha-host>:8123
     url: str
     token: str
     # `weather.*` entity id; discovered from /api/states when omitted.
